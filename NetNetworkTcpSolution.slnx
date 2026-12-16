@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="NetNetworkTcpClientClassApp/NetNetworkTcpClientClassApp.csproj" />
+  <Project Path="NetNetworkTcpClientSocketApp/NetNetworkTcpClientSocketApp.csproj" />
+  <Project Path="NetNetworkTcpListenerClassApp/NetNetworkTcpListenerClassApp.csproj" />
+  <Project Path="NetNetworkTcpServerSocketApp/NetNetworkTcpServerSocketApp.csproj" />
+</Solution>
