@@ -20,6 +20,11 @@ try
 
     string responseMessage = Encoding.UTF8.GetString(responseBuffer);
     Console.WriteLine($"Client Reseived from Server Message: {responseMessage} ({responseBytes})");
+
+    string requestMessage = "Hello My Diear Server From Client!";
+    byte[] requestBuffer = Encoding.UTF8.GetBytes(requestMessage);
+    await clientSocket.SendAsync(requestBuffer);
+    Console.WriteLine("Client Sended Request To Server");
 }
 catch(Exception ex)
 {

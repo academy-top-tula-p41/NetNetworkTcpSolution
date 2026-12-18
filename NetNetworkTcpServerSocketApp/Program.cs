@@ -11,7 +11,7 @@ using Socket serverSocket = new(
     ProtocolType.Tcp);
 
 serverSocket.Bind(serverEndPoint);
-serverSocket.Listen(1000);
+serverSocket.Listen();
 Console.WriteLine("Server started...");
 
 while(true)
@@ -23,5 +23,18 @@ while(true)
     byte[] responseBuffer = Encoding.UTF8.GetBytes(responseMessage);
     int responseBytes = await clientSocket.SendAsync(responseBuffer);
     Console.WriteLine($"Server Sended to Client Message: {responseMessage} ({responseBytes})");
+
+    List<byte> requestList = new();
+    byte[] requestBuffer = new byte[8];
+    int bytes = 0;
+
+    do
+    {
+        bytes = await clientSocket.ReceiveAsync(requestBuffer);
+        requestList.AddRange(requestBuffer.Take(bytes));
+    } while(bytes >  0);
+
+    string requestMessage = Encoding.UTF8.GetString(requestList.ToArray());
+    Console.WriteLine($"Client Sended Message: {requestMessage}");
 }
 

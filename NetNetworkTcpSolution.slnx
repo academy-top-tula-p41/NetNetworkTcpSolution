@@ -3,4 +3,6 @@
   <Project Path="NetNetworkTcpClientSocketApp/NetNetworkTcpClientSocketApp.csproj" />
   <Project Path="NetNetworkTcpListenerClassApp/NetNetworkTcpListenerClassApp.csproj" />
   <Project Path="NetNetworkTcpServerSocketApp/NetNetworkTcpServerSocketApp.csproj" />
+  <Project Path="NetNetworkTranslateClientApp/NetNetworkTranslateClientApp.csproj" Id="e814951f-72df-4e29-a795-fbf0f8624dd9" />
+  <Project Path="NetNetworkTranslateServerApp/NetNetworkTranslateServerApp.csproj" Id="3bce9ead-6161-463e-92c2-0d711bbf03ba" />
 </Solution>
