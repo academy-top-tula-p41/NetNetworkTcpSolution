@@ -54,6 +54,28 @@ while(true)
             message = JsonSerializer.Deserialize<Message>(response);
 
             AnsiConsole.MarkupLine($"[green]{word}[/]: [cyan]{message.Text}[/]");
+            Console.ReadKey();
+
+            break;
+        case "Add New Word":
+            var wordNew = AnsiConsole.Ask<string>("Input english word:");
+            var translateNew = AnsiConsole.Ask<string>("Input russian translate:");
+
+            message = new()
+            {
+                Code = MessageCode.Add,
+                Text = wordNew.Trim() + ":" + translateNew.Trim()
+            };
+
+            request = JsonSerializer.Serialize(message);
+            await writer.WriteLineAsync(request);
+            await writer.FlushAsync();
+
+            response = await reader.ReadLineAsync();
+            message = JsonSerializer.Deserialize<Message>(response);
+
+            if(message.Code == MessageCode.Add)
+                AnsiConsole.MarkupLine($"New word addeded to dictionary");
 
             break;
         case "Exit":
@@ -62,7 +84,7 @@ while(true)
                 Code = MessageCode.Close
             };
 
-            await writer.WriteAsync(JsonSerializer.Serialize(message));
+            await writer.WriteLineAsync(JsonSerializer.Serialize(message));
             await writer.FlushAsync();
 
             break;

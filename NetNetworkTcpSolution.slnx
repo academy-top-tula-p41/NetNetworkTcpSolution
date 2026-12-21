@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="NetNetworkTcpChatClientApp/NetNetworkTcpChatClientApp.csproj" Id="e7c3579f-1bff-4b0d-b305-d0c67dab34c6" />
+  <Project Path="NetNetworkTcpChatServerApp/NetNetworkTcpChatServerApp.csproj" Id="82ddb706-f8a8-45a0-b27c-254014439a0b" />
   <Project Path="NetNetworkTcpClientClassApp/NetNetworkTcpClientClassApp.csproj" />
   <Project Path="NetNetworkTcpClientSocketApp/NetNetworkTcpClientSocketApp.csproj" />
   <Project Path="NetNetworkTcpListenerClassApp/NetNetworkTcpListenerClassApp.csproj" />
