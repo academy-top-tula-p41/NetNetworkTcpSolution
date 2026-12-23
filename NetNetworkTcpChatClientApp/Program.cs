@@ -50,7 +50,7 @@ async Task WriteMessageAsync(StreamWriter writer)
     {
         string? message = AnsiConsole.Ask<string>("[darkorange]Message: [/]");
 
-        await writer.WriteLineAsync(name);
+        await writer.WriteLineAsync(message);
         await writer.FlushAsync();
     }
 }
@@ -75,5 +75,19 @@ async Task ReadMessageAsync(StreamReader reader)
 
 void PrintMessage(string message)
 {
+    if(OperatingSystem.IsWindows())
+    {
+        var position = Console.GetCursorPosition();
+        int row = position.Top;
+        int column = position.Left;
 
+        Console.MoveBufferArea(0, row, column, 1, 0, row + 1);
+
+        Console.SetCursorPosition(0, row);
+        AnsiConsole.MarkupLine(message);
+
+        Console.SetCursorPosition(column, row + 1);
+    }
+    else
+        AnsiConsole.MarkupLine(message);
 }
